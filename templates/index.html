@@ -1,32 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>City Bloxx</title>
-    <link rel="stylesheet" href="../static/style.css">
-</head>
-<body>
-    <div id="hud" style="display: flex; justify-content: space-around; color: white; font: bold 16px system-ui; margin-bottom: 8px; width: 640px;">
-        <div>Time: <span id="time"> 0.0 </span>s</div>
-        <div>Score: <span id="score"> 0 </span></div>
-        <div>Level: <span id="level"> 1 </span></div> 
-        <div>Lives: <span id="lives"> 3 </span></div>
+    <meta charset="utf-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1"> 
+    <title>City Bloxx</title> 
+    <link rel="stylesheet" href="../static/style.css"> 
+</head> 
+<body> 
+    <div id="hud" style="display: flex; justify-content: space-around; color: white; font: bold 16px system-ui; margin-bottom: 8px; width: 640px;"> 
+        <div>Time: <span id="time"> 0.0 </span>s</div> 
+        <div>Score: <span id="score"> 0 </span></div> 
+        <div>Level: <span id="level"> 1 </span></div>
+        <div>Lives: <span id="lives"> 3 </span></div> 
     </div>
-    <div id="game">
-        <div id="box"></div>
+    <div id="game"> 
+        <div id="box"></div> 
 
         <!-- pause / game over overlay (updated: details + buttons) -->
         <div id="pause-overlay" style="position: absolute; inset: 0; background: rgba(0,0,0,0.6); color: white; font: bold 20px system-ui; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 12px; z-index: 10000; pointer-events: auto;">
-            <div id="overlay-title" style="font-size:20px; font-weight:700;">PAUSED</div>
+            <div id="overlay-title" style="font-size:20px; font-weight:700;">PAUSED</div> 
             <div id="overlay-details" style="font: 600 14px system-ui; margin-top:6px; text-align:center; color:#fff;"></div>
             <div style="display:flex; gap:10px; margin-top:12px;">
                 <button id="continue-btn" style="padding:8px 12px; font-weight:600; cursor:pointer;">Continue</button>
                 <button id="restart-btn" style="padding:8px 12px; font-weight:600; cursor:pointer;">Restart</button>
             </div>
-        </div>
+        </div> 
 
     </div>
-    <script src="..\scripts\script.js"></script>
+    <!-- <script src="..\scripts\script.js"></script> -->
+    <script src="..\scripts\core.js"></script>
+    <script src="..\scripts\game.js"></script>
+    <script src="..\scripts\settings.js"></script>
+    <script src="..\scripts\input.js"></script>
+    <script src="..\scripts\main.js"></script>
 </body>
 </html>

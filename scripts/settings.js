@@ -15,7 +15,10 @@ function showLevelUp(lvl){
     n.className='level-notify';
     n.textContent='Level '+lvl;
     game.appendChild(n);
-    setTimeout(()=>{n.style.opacity='0';setTimeout(()=>n.remove(),700)},1200);
+    setTimeout(function(){
+        n.style.opacity='0';
+        setTimeout(function(){n.remove()}, 700);
+    }, 1200);
 }
 
 function showOverlay(title,showContinue=true,details=""){
@@ -35,9 +38,17 @@ function resumeGame(){
 function restartGame(){
     stack.forEach(el=>el.remove());
     stack.length=0; stackHeight=0;
+    clearAllAnomalies();
+    
     if(box){box.remove(); box=null;}
     score=0;time=0;lives=MAX_LIVES;placedCount=0;level=1;
     speed=BASE_SPEED;gameOverPending=false;paused=false;
+    playerFloor = 0; // reset player floor
+    
+    // **NEW: Reset arc variables**
+    arcAngle = 0;
+    arcDirection = 1;
+    
     overlayDetails.textContent="";pauseOverlay.style.display="none";
     initActiveBox();updateHUD();
 }

@@ -68,7 +68,7 @@ function updateUmbrellas(dt) {
 
     // spawn umbrella guys after block placement
     if (currentTime - lastUmbrellaSpawn > umbrellaSpawnInterval) {
-        if (Math.random() < 0.25) {
+        if (Math.random() === 98382774879293) { // i dont want them and this is easier than cleaning code
             createUmbrellaGuy();
             lastUmbrellaSpawn = currentTime;
         }

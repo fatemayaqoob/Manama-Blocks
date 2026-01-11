@@ -1,0 +1,407 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap');
+
+/* Font Faces */
+@font-face {
+    font-family: 'ARCADE';
+    src: url('../static/fonts/ARCADE.TTF') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root{
+    --ui-bg: rgba(31, 35, 40, 0.85);
+    --panel: rgba(43, 49, 56, 0.7);
+    --panel-stroke: rgba(95, 143, 106, 0.3);
+    --text: rgba(182, 189, 198, 0.95);
+    --muted: rgba(139, 90, 60, 0.8);
+    --accent: #5F8F6A;
+    --danger: #A37C5B;
+    --shadow: 0 14px 40px rgba(0,0,0,0.6);
+}
+
+body {
+    background-color: #1F2328;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Pixelify Sans", sans-serif;
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+/* Video background for game */
+#game-bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ==================== GAME CONTAINER STYLES ==================== */
+
+#game {
+    width: 60vw;
+    max-width: 800px;
+    aspect-ratio: 8 / 4.5;
+    position: relative;
+    overflow: hidden;
+    background-image: url('../static/images/OP4.jpg');
+    background-repeat: repeat-y;
+    background-position-x: center;
+    background-position-y: bottom;
+    background-size: cover;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    border-radius: 18px 18px 0 0;
+    z-index: 1;
+    padding: 0;
+    margin: 0;
+}
+
+#hud{
+    font-family: "Pixelify Sans", sans-serif;
+    background: rgba(31, 35, 40, 0.75);
+    border: 2px solid rgba(95, 143, 106, 0.3);
+    border-radius: 14px;
+    padding: 12px 20px;
+    color: var(--text);
+    margin-bottom: 8px;
+    width: 60vw;
+    max-width: 800px;
+    display: flex;
+    justify-content: space-around;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+} 
+
+#box {
+    width: 60px;  
+    height: 60px;  
+    position: absolute;
+    left: 0;
+    top: 130px;
+    z-index: 100;
+}
+
+.block {
+    box-sizing: border-box;
+    border: none;
+    box-shadow: none;
+    z-index: 10;
+}
+
+.grass-ground,
+.soil-ground {
+    display: none;
+}
+
+/* level-up notification */
+.level-notify {
+    font-family: "Pixelify Sans", sans-serif;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(180deg, #FFA500 0%, #FF8C00 100%);
+    color: #2B3138;
+    padding: 20px 40px;
+    border-radius: 12px;
+    font-size: 28px;
+    font-weight: 700;
+    z-index: 20000;   
+    opacity: 1;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    box-shadow: 
+        0 6px 0 #8B5A3C,
+        0 8px 20px rgba(0, 0, 0, 0.4);
+    animation: levelPop 0.3s ease-out;
+}
+
+@keyframes levelPop {
+    0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* Enemy styles */
+.enemy {
+    font-size: 14px;
+    color: white;
+    text-shadow: 
+        1px 1px 3px rgba(0,0,0,0.9),
+        0 0 12px rgba(255,255,255,0.4);
+    user-select: none;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.umbrella-guy .sprite {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bumper-guy .sprite {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-10px); }
+}
+
+@keyframes bounce {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+
+/* Damage effect */
+.damage-flash {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,0,0,0.5);
+    pointer-events: none;
+    z-index: 9999;
+} 
+
+/* Overlay styles */
+.overlay{
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.panel{
+    font-family: "Pixelify Sans", sans-serif;
+    background: rgba(31, 35, 40, 0.95);
+    backdrop-filter: blur(20px);
+    border: 3px solid rgba(95, 143, 106, 0.4);
+    border-radius: 20px;
+    padding: 40px 50px;
+    min-width: 380px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.6);
+    text-align: center;
+}
+
+.title-panel{
+    padding: 50px 70px;
+}
+
+.game-title{
+    font-family: "ARCADE", sans-serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: #FFA500;
+    text-shadow: 
+        4px 4px 0px #8B5A3C,
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(255, 165, 0, 0.5);
+    margin: 0 0 16px 0;
+    letter-spacing: 3px;
+}
+
+.subtitle{
+    font-family: "Pixelify Sans", sans-serif;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+.hint{
+    font-family: "Pixelify Sans", sans-serif;
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.btn{
+    font-family: "Pixelify Sans", sans-serif;
+    display: inline-block;
+    padding: 16px 36px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #2B3138;
+    background: linear-gradient(180deg, #FFA500 0%, #FF8C00 100%);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 
+        0 6px 0 #8B5A3C,
+        0 8px 20px rgba(0, 0, 0, 0.4);
+    margin: 8px;
+}
+
+.btn:hover{ 
+    transform: translateY(-4px);
+    box-shadow: 
+        0 10px 0 #8B5A3C,
+        0 12px 25px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(180deg, #FFB520 0%, #FFA500 100%);
+}
+
+.btn:active{ 
+    transform: translateY(2px);
+    box-shadow: 
+        0 4px 0 #8B5A3C,
+        0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn.primary{
+    background: linear-gradient(180deg, #FFA500 0%, #FF8C00 100%);
+    color: #2B3138;
+}
+
+.btn.primary:hover{
+    background: linear-gradient(180deg, #FFB520 0%, #FFA500 100%);
+    transform: translateY(-4px);
+    box-shadow: 
+        0 10px 0 #8B5A3C,
+        0 12px 25px rgba(0, 0, 0, 0.5);
+}
+
+.btn.secondary{
+    background: linear-gradient(180deg, #E0E0E0 0%, #B0B0B0 100%);
+    box-shadow: 
+        0 6px 0 #5A6F82,
+        0 8px 20px rgba(0, 0, 0, 0.4);
+    color: #2B3138;
+}
+
+.btn.secondary:hover{
+    transform: translateY(-4px);
+    box-shadow: 
+        0 10px 0 #5A6F82,
+        0 12px 25px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(180deg, #F0F0F0 0%, #C0C0C0 100%);
+}
+
+.btn.secondary:active{
+    transform: translateY(2px);
+    box-shadow: 
+        0 4px 0 #5A6F82,
+        0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Pause overlay reuse */
+#pause-overlay{
+    pointer-events: auto;
+} 
+
+/* Building base */
+.block{
+    position: relative;
+    background: var(--accent);
+    border: 3px solid rgba(0,0,0,0.2);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Building inner layout */
+.building{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Roof variants */
+.roof{
+    height: 12px;
+    background: rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.roof.flat{ 
+    background: rgba(0,0,0,0.10); 
+}
+
+.roof.gable{
+    position: relative;
+    background: transparent;
+}
+
+.roof.gable::before{
+    content:'';
+    position:absolute; 
+    bottom:0; left:50%;
+    transform:translateX(-50%);
+    width:0; height:0;
+    border-left:20px solid transparent;
+    border-right:20px solid transparent;
+    border-bottom:12px solid rgba(0,0,0,0.2);
+}
+
+/* Windows pattern */
+.windows{
+    flex:1;
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 8px;
+    gap:3px;
+    padding:4px;
+}
+
+.window{
+    background: rgba(0,0,0,0.15);
+    border-radius:1px;
+}
+
+.window.on{
+    background: rgba(255,255,180,0.6);
+    box-shadow: 0 0 4px rgba(255,255,180,0.4);
+}
+
+/* Shop sign */
+.sign{
+    font-family: "Pixelify Sans", sans-serif;
+    position:absolute;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    font-size:10px;
+    font-weight:700;
+    color:rgba(0,0,0,0.6);
+    letter-spacing:1px;
+    text-align:center;
+    pointer-events:none;
+    z-index:5;
+}
+
+#ground-base {
+    position: absolute;
+    bottom: 0px !important;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 130px;
+    height: auto;
+    z-index: 5;
+    pointer-events: none;
+    display: block;
+    line-height: 0;
+    font-size: 0;
+}

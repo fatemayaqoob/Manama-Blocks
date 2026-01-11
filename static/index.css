@@ -1,0 +1,224 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap');
+
+/* Font Faces */
+@font-face {
+    font-family: 'ARCADE';
+    src: url('../static/fonts/ARCADE.TTF') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root{
+    --ui-bg: rgba(31, 35, 40, 0.85);
+    --panel: rgba(43, 49, 56, 0.7);
+    --panel-stroke: rgba(95, 143, 106, 0.3);
+    --text: rgba(182, 189, 198, 0.95);
+    --muted: rgba(139, 90, 60, 0.8);
+    --accent: #5F8F6A;
+    --danger: #A37C5B;
+    --shadow: 0 14px 40px rgba(0,0,0,0.6);
+}
+
+body {
+    background-color: #1F2328;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Pixelify Sans", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* ==================== START PAGE STYLES ==================== */
+
+.start-page {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background for start page */
+.start-page::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('../static/images/CITY.jpg');
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+}
+
+/* Overlay gradient */
+.start-page::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, 
+        rgba(31, 35, 40, 0.3) 0%, 
+        rgba(47, 93, 80, 0.4) 50%,
+        rgba(31, 35, 40, 0.6) 100%);
+    z-index: 1;
+}
+
+.start-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 500px;
+    padding: 0;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.game-logo {
+    font-family: "ARCADE", sans-serif;
+    font-size: 80px;
+    font-weight: 900;
+    color: #FFA500;
+    text-shadow: 
+        4px 4px 0px #8B5A3C,
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(255, 165, 0, 0.5);
+    margin-bottom: 60px;
+    letter-spacing: 4px;
+    line-height: 1.1;
+    animation: titleFloat 3s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+    0%, 100% { 
+        transform: translateY(0px);
+    }
+    50% { 
+        transform: translateY(-10px);
+    }
+}
+
+.tagline {
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 20px;
+    color: rgba(182, 189, 198, 0.9);
+    margin-bottom: 40px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.start-btn {
+    font-family: "Pixelify Sans", sans-serif;
+    width: 320px;
+    padding: 20px 40px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2B3138;
+    background: linear-gradient(180deg, #FFA500 0%, #FF8C00 100%);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 
+        0 6px 0 #8B5A3C,
+        0 8px 20px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: visible;
+}
+
+.start-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+        0 10px 0 #8B5A3C,
+        0 12px 25px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(180deg, #FFB520 0%, #FFA500 100%);
+}
+
+.start-btn:active {
+    transform: translateY(2px);
+    box-shadow: 
+        0 4px 0 #8B5A3C,
+        0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.start-btn.secondary {
+    background: linear-gradient(180deg, #FFA500 0%, #FF8C00 100%);
+    box-shadow: 
+        0 6px 0 #8B5A3C,
+        0 8px 20px rgba(0, 0, 0, 0.4);
+    color: #2B3138;
+}
+
+.start-btn.secondary:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+        0 10px 0 #8B5A3C,
+        0 12px 25px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(180deg, #FFB520 0%, #FFA500 100%);
+}
+
+.start-btn.secondary:active {
+    transform: translateY(2px);
+    box-shadow: 
+        0 4px 0 #8B5A3C,
+        0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.start-btn.tertiary {
+    background: linear-gradient(180deg, #E0E0E0 0%, #B0B0B0 100%);
+    box-shadow: 
+        0 6px 0 #5A6F82,
+        0 8px 20px rgba(0, 0, 0, 0.4);
+    color: #2B3138;
+}
+
+.start-btn.tertiary:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+        0 10px 0 #5A6F82,
+        0 12px 25px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(180deg, #F0F0F0 0%, #C0C0C0 100%);
+}
+
+.start-btn.tertiary:active {
+    transform: translateY(2px);
+    box-shadow: 
+        0 4px 0 #5A6F82,
+        0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.start-btn span {
+    position: relative;
+    z-index: 1;
+    display: block;
+}
+
+.icon {
+    display: inline-block;
+    margin-right: 12px;
+    font-size: 28px;
+}

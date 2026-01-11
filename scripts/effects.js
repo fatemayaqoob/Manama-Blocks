@@ -1,6 +1,4 @@
-// ==== effects.js ====
-// shared visual effects for anomalies
-
+//  Visual effects for anomalies
 function showBonusEffect(text) {
     var effect = document.createElement("div");
     effect.style.position = "absolute";
@@ -22,7 +20,6 @@ function showBonusEffect(text) {
         setTimeout(function() { effect.remove(); }, 500);
     }, 200);
 }
-
 
 function showDamageEffect() {
     var effect = document.createElement("div");

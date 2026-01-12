@@ -60,9 +60,9 @@ function createCloud() {
 function updateClouds(dt) {
     var currentTime = performance.now();
     
-    // Spawn new clouds only after background switch - less frequent
-    if (backgroundSwitched && currentTime - lastCloudSpawn > cloudSpawnInterval - (level * 200)) {
-        if (Math.random() < 0.04 + level * 0.01) { // Reduced from 0.08 to 0.04
+    // Spawn new clouds only after background switch - consistent frequency
+    if (backgroundSwitched && currentTime - lastCloudSpawn > cloudSpawnInterval) {
+        if (Math.random() < 0.04) { // Fixed spawn rate, no level scaling
             createCloud();
             lastCloudSpawn = currentTime;
         }

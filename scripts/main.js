@@ -2,6 +2,8 @@
 // start-up and main game loop
 
 lives = MAX_LIVES;
+initializeAudio();      //background sounds 
+startBackgroundMusic(); //background sounds 
 updateHUD();
 initActiveBox();
 showGuideLines();
@@ -18,10 +20,11 @@ function loop(now) {
         lastFPSUpdate = now;
     }
     
-    if (!paused) {
+    if (!paused && mode !== "gameover") {
         time += dt;
         var gW = game.clientWidth, gH = game.clientHeight;
         updateBumpers(dt);
+        updateClouds(dt);
         
         if (mode === "moving") {
             // Arc movement
@@ -63,7 +66,12 @@ function loop(now) {
                 mode = "settling";
                 settleElapsed = 0;
                 settleStartY = activeY;
-                settleTargetY = gH - BOX_H - stack.length * BOX_H;
+                
+                // Calculate proper target position
+                var groundBase = document.getElementById('ground-base');
+                var isGroundPresent = groundBase && groundBase.parentNode;
+                var groundHeight = isGroundPresent ? groundBase.offsetHeight : 0;
+                settleTargetY = gH - groundHeight - BOX_H - stack.length * BOX_H;
             }
         } else if (mode === "settling") {
             // Settle animation
@@ -71,12 +79,15 @@ function loop(now) {
             var progress = Math.min(1, settleElapsed / settleDuration);
             activeY = settleStartY + (settleTargetY - settleStartY) * progress;
             if (box) box.style.top = activeY + "px";
-            if (progress >= 1) placeActiveBox();
-        } else if (mode === "miss") {
-            if (gameOverPending) {
-                showOverlay("GAME OVER", false);
-                paused = true;
+            if (progress >= 1) {
+                mode = "placed";
+                placeActiveBox();
             }
+        } else if (mode === "miss") {
+            // Falling off screen
+            vy += GRAVITY * dt;
+            activeY += vy * dt;
+            if (box) box.style.top = activeY + "px";
         }
         
         updateHUD();
@@ -93,3 +104,24 @@ function clearAllAnomalies() {
 function updatePlayerFloor() {
     playerFloor = 0;
 }
+
+// Hide/remove base when the 5th box is placed
+// (function () {
+//     var groundBase = document.getElementById('ground-base');
+//     var gameEl = document.getElementById('game');
+//     if (!gameEl || !groundBase) return;
+//     var groundRemoved = false;
+
+//     function tick() {
+//         var count = (window.stack && Array.isArray(window.stack)) ? window.stack.length : 0;
+//         if (count >= 5 && groundBase && !groundRemoved) {
+//             groundBase.remove();
+//             groundRemoved = true;
+//             if (typeof window.arcBaseHeight !== 'undefined') window.arcBaseHeight = 0;
+//             // Force reposition of all visible blocks
+//             applyScrollingWindow();
+//         }
+//         requestAnimationFrame(tick);
+//     }
+//     requestAnimationFrame(tick);
+// })();

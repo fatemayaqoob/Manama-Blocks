@@ -11,21 +11,30 @@
         <!-- Video Background 
         <video autoplay loop muted playsinline>
             <source src="../static/images/start page.mp4" type="video/mp4">
-        </video>-->
+        </video> -->
         
         <div class="start-content">
-            <h1 class="game-logo">CITY BLOCKS</h1>
+            <h1 class="game-logo">MANAMA BLOCKS</h1>
             
             <div class="menu-buttons">
                 <button class="start-btn" onclick="window.location.href='game.html'">
                     <span><span class="icon">START GAME
                 </button>
-                
-                <button class="start-btn secondary" onclick="alert('INSTRUCTIONS:\n\n• Press ENTER to drop blocks\n• Use ↑/↓ to jump between floors\n• Use ←/→ to switch lanes\n• Avoid flyers (🕊️ ✈️)\n• Stack 10 blocks per level\n• Don\'t lose all 3 lives!\n\nPress ESC to pause')">
+                <button class="start-btn secondary" onclick="alert('INSTRUCTIONS:\n\n• Press ENTER to drop blocks\n• Avoid flyers (🕊️ ✈️)\n• Stack 10 blocks per level\n• Don\'t lose all 3 lives!\n\nPress ESC to pause')">
                     <span><span class="icon">INSTRUCTIONS
+                </button> 
+                <button class="start-btn secondary" onclick="alert('STORY: our peacful beautiful capital Manama was struck with a tragic earthquick! Being the good citizen you are , help the rebuild the city again! ')">
+                    <span><span class="icon">STORY
                 </button>
             </div>
         </div>
-    </div>
+    </div> 
+
+<script src="../scripts/Audio.js"></script>
+<script>
+    initializeAudio();
+    startBackgroundMusic();
+</script>
+
 </body>
 </html>

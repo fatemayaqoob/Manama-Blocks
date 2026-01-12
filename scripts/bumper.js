@@ -6,51 +6,52 @@ var bumperSpawnInterval = 5000;
 
 function createBumperGuy() {
     if (stack.length < 2) return;
-    
+
     var bumper = document.createElement("div");
     bumper.className = "enemy bumper-guy";
     bumper.style.position = "absolute";
     bumper.style.zIndex = "10000";
-    
-    // Random enemy type
-    var isBirds = Math.random() > 0.5;
+    bumper.style.width = "100px";
+    bumper.style.height = "80px";
+    bumper.style.pointerEvents = "none";
+
     var img = document.createElement("img");
-    
-    if (isBirds) {
-        img.src = "../static/images/birds.png";
-        bumper.style.width = "60px";
-        bumper.style.height = "40px";
-    } else {
-        img.src = "../static/images/helicopter.png";
-        bumper.style.width = "50px";
-        bumper.style.height = "50px";
-    }
-    
     img.style.width = "100%";
     img.style.height = "100%";
     img.style.objectFit = "contain";
-    bumper.appendChild(img);
-    
-    // Spawn from sides
+
+    // Decide side first, then choose sprite
     var leftSide = Math.random() > 0.5;
-    var x = leftSide ? -60 : game.clientWidth + 10;
-    
-    // Position in playable zone
+    var isBird = Math.random() > 0.5;
+
+    if (isBird) {
+        img.src = leftSide
+            ? "../static/images/bumper/FalconR.png"
+            : "../static/images/bumper/FalconL.png";
+    } else {
+        img.src = leftSide
+            ? "../static/images/bumper/HelicopterR.png"
+            : "../static/images/bumper/HelicopterL.png";
+    }
+    bumper.appendChild(img);
+
+    // Spawn from offscreen
+    var x = leftSide ? -120 : game.clientWidth + 20;
+
+    // Vertical spawn window above stack
     var gH = game.clientHeight;
     var topOfStack = gH - (5 * BOX_H);
     var maxY = topOfStack - 30;
     var minY = topOfStack - arcBaseHeight + 50;
-    
     if (minY >= maxY) minY = maxY - 80;
-    
     var y = minY + Math.random() * (maxY - minY);
-    
+
     bumper.style.left = x + "px";
     bumper.style.top = y + "px";
     game.appendChild(bumper);
-    
+
     var vx = leftSide ? 100 + level * 10 : -(100 + level * 10);
-    
+
     bumpers.push({
         element: bumper,
         x: x,

@@ -1,6 +1,8 @@
 // Game mechanics: creating, placing, collisions, scorlling
 
 var maxVisibleBlocks = 5;
+var backgroundSwitched = false;
+var BACKGROUND_SWITCH_THRESHOLD = 5 ; // Switch after 5 blocks are placed
 
 function initActiveBox() {
     if (box) box.remove();
@@ -68,6 +70,7 @@ function checkCollision(y) {
 
 function handleMiss() {
     showDamageEffect();
+    playEffect("crash");  //sound effect 
     lives = Math.max(0, lives - 1);
     
     if (box && box.parentNode) {
@@ -76,8 +79,15 @@ function handleMiss() {
     }
     
     if (lives === 0) {
+        playEffect("gameOver");  //losing sound
         gameOverPending = true;
-        mode = "miss";
+        stopBackgroundMusic();
+        mode = "gameover";
+        // Show game over overlay
+        var gameoverOverlay = document.getElementById('gameover-overlay');
+        if (gameoverOverlay) {
+            gameoverOverlay.style.display = "flex";
+        }
     } else {
         mode = "moving";
         vy = 0;
@@ -98,12 +108,70 @@ function computeOverlapWithTop() {
     return Math.min(aR, tR) - Math.max(aL, tL);
 }
 
+function applyScrollingWindow() {
+    var groundBase = document.getElementById('ground-base');
+    var isGroundPresent = groundBase && groundBase.parentNode;
+    var groundHeight = isGroundPresent ? groundBase.offsetHeight : 0;
+    
+    if (stack.length <= maxVisibleBlocks) {
+        // Show all blocks - position from bottom
+        for (var i = 0; i < stack.length; i++) {
+            if (stack[i]) {
+                // Use absolute bottom positioning
+                stack[i].style.bottom = (groundHeight + i * BOX_H) + "px";
+                stack[i].style.top = "auto"; // Clear any top positioning
+                stack[i].style.display = "block";
+            }
+        }
+    } else {
+        // Apply scrolling window
+        var blocksToHide = stack.length - maxVisibleBlocks;
+        backgroundYOffset = blocksToHide * BOX_H;
+        
+        // Check if we should switch background
+        if (blocksToHide >= BACKGROUND_SWITCH_THRESHOLD && !backgroundSwitched) {
+            backgroundSwitched = true;
+            game.classList.add('second-background');
+        }
+        
+        game.style.backgroundPositionY = backgroundYOffset + "px";
+        
+        // Hide older blocks
+        for (var i = 0; i < blocksToHide; i++) {
+            if (stack[i]) {
+                stack[i].style.display = "none";
+            }
+        }
+        
+        // Show visible blocks - position from absolute bottom
+        for (var i = blocksToHide; i < stack.length; i++) {
+            if (stack[i]) {
+                var visibleIndex = i - blocksToHide;
+                // Position from absolute bottom: 0px for first visible block
+                stack[i].style.bottom = (visibleIndex * BOX_H) + "px";
+                stack[i].style.top = "auto"; // Clear top positioning
+                stack[i].style.display = "block";
+            }
+        }
+    }
+}
+
 function placeActiveBox() {
     var gH = game.clientHeight;
     var groundBase = document.getElementById('ground-base');
-    var groundHeight = groundBase ? groundBase.offsetHeight : 0;
+    var isGroundPresent = groundBase && groundBase.parentNode;
+    var groundHeight = isGroundPresent ? groundBase.offsetHeight : 0;
     
-    box.style.top = (gH - groundHeight - BOX_H - stack.length * BOX_H) + "px";
+    // For the first block, position it directly on the ground base
+    if (stack.length === 0 && isGroundPresent) {
+        box.style.bottom = groundHeight + "px";
+        box.style.top = "auto";
+    } else {
+        // Use bottom positioning for consistency
+        box.style.bottom = (groundHeight + stack.length * BOX_H) + "px";
+        box.style.top = "auto";
+    }
+    
     box.id = "";
     box.style.zIndex = 1;
     
@@ -118,6 +186,7 @@ function placeActiveBox() {
     
     stack.push(box);
     stackHeight += BOX_H;
+    playEffect("blockPlace");  //sound effect 
     updatePlayerFloor();
     
     // Update score and level
@@ -134,38 +203,4 @@ function placeActiveBox() {
     updateHUD();
     box = null;
     initActiveBox();
-}
-
-function applyScrollingWindow() {
-    if (stack.length <= maxVisibleBlocks) {
-        // Show all blocks
-        for (var i = 0; i < stack.length; i++) {
-            if (stack[i]) {
-                stack[i].style.top = (game.clientHeight - BOX_H - (i + 1) * BOX_H) + "px";
-                stack[i].style.display = "block";
-            }
-        }
-    } else {
-        // Apply scrolling window
-        var blocksToHide = stack.length - maxVisibleBlocks;
-        backgroundYOffset = blocksToHide * BOX_H;
-        game.style.backgroundPositionY = backgroundYOffset + "px";
-        
-        // Hide older blocks except base
-        for (var i = 0; i < blocksToHide; i++) {
-            if (stack[i]) {
-                stack[i].style.display = stack[i].getAttribute('data-is-base') === 'true' ? "block" : "none";
-            }
-        }
-        
-        // Show visible blocks
-        var visibleBlockIndex = 0;
-        for (var i = blocksToHide; i < stack.length; i++) {
-            if (stack[i]) {
-                stack[i].style.top = (game.clientHeight - BOX_H - (visibleBlockIndex + 1) * BOX_H) + "px";
-                stack[i].style.display = "block";
-                visibleBlockIndex++;
-            }
-        }
-    }
 }

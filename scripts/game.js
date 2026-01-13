@@ -204,3 +204,26 @@ function placeActiveBox() {
     box = null;
     initActiveBox();
 }
+
+
+//here 
+// function checkRectCollision(rect1, rect2) {
+//     return !(rect1.right < rect2.left ||
+//             rect1.left > rect2.right ||
+//             rect1.bottom < rect2.top ||
+//             rect1.top > rect2.bottom);
+// }
+
+// // Ensure a falling block truly touches the stack’s top block
+// function checkBlockTouchesStack(boxRect) {
+//     if (stack.length === 0) return true; // base case
+
+//     var lastBlock = stack[stack.length - 1];
+//     var lastRect = lastBlock.getBoundingClientRect();
+
+//     var verticalGap = lastRect.top - boxRect.bottom;
+//     if (verticalGap > 3) return false; // too much vertical gap
+
+//     var overlap = Math.min(boxRect.right, lastRect.right) - Math.max(boxRect.left, lastRect.left);
+//     return overlap > BOX_W * 0.2; // require at least 20% horizontal overlap
+// }

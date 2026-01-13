@@ -17,8 +17,8 @@ function createBird() {
     bird.className = "enemy bird";
     bird.style.position = "absolute";
     bird.style.zIndex = "10000";
-    bird.style.width = "100px";
-    bird.style.height = "80px";
+    bird.style.width = "80px";
+    bird.style.height = "60px"; //if we want to change the sizes of the birds 
     bird.style.pointerEvents = "none";
 
     var img = document.createElement("img");

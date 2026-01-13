@@ -57,6 +57,14 @@ function loop(now) {
             if (box) box.style.top = activeY + "px";
             
             if (checkCollision(activeY)) {
+        //here 
+                // // Reject if it doesn't actually touch the top block
+                // if (!checkBlockTouchesStack(box.getBoundingClientRect())) {
+                //     handleMiss();
+                //     requestAnimationFrame(loop);
+                //     return;
+                // }
+
                 var overlap = computeOverlapWithTop();
                 if (overlap <= 0) {
                     handleMiss();

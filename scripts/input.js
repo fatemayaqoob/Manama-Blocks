@@ -1,39 +1,56 @@
-// ==== input.js ====
-// key and button input
+// Get overlay elements
+var pauseOverlay = document.getElementById('pause-overlay');
+var gameoverOverlay = document.getElementById('gameover-overlay');
+var continueBtn = document.getElementById('continue-btn');
+var restartBtn = document.getElementById('restart-btn');
+var restartGOBtn = document.getElementById('GO-restart-btn');
 
-window.addEventListener("keydown",e=>{
-    if(lives===0 && e.key==="Enter"){restartGame();return;}
-    if(paused && lives===0 && e.key!=="Escape")return;
-    keys[e.key]=true;
-
-    if(e.key==="p"||e.key==="Escape"){
-        if(!paused){paused=true;showOverlay("PAUSED",true);}
-        else{if(lives===0)return;resumeGame();}
+// Key input listeners
+window.addEventListener("keydown", e => {
+    if (lives === 0 && e.key === "Enter") {
+        restartGame();
+        return;
     }
-
-    // Updated jump mechanic to work with visible blocks
-    if(e.key==="ArrowUp" && mode==="moving" && !paused && stack.length > 0){
-        var maxJumpFloor = Math.min(maxVisibleBlocks - 1, stack.length - 1);
-        if (playerFloor < maxJumpFloor) {
-            playerFloor++;
-            // Jump to higher visible floor
-            activeY = game.clientHeight - BOX_H - (playerFloor + 1) * BOX_H;
-            if(box) box.style.top = activeY + "px";
+    if (paused && lives === 0 && e.key !== "Escape") return;
+    keys[e.key] = true;
+    
+    // Pause toggle
+    if (e.key === "p" || e.key === "Escape") {
+        if (lives === 0) return;
+        if (!paused) {
+            paused = true;
+            pauseOverlay.style.display = "flex";
+        } else {
+            resumeGame();
         }
     }
-
-    // Add down arrow to jump down floors
-    if(e.key==="ArrowDown" && mode==="moving" && !paused && playerFloor > 0){
-        playerFloor--;
-        activeY = game.clientHeight - BOX_H - (playerFloor + 1) * BOX_H;
-        if(box) box.style.top = activeY + "px";
-    }
-
-    if(e.key==="Enter" && mode==="moving" && !paused){
-        mode="falling";vy=0;
-        if(box)box.style.zIndex=20000;
+    
+    // Drop block
+    if (e.key === "Enter" && mode === "moving" && !paused) {
+        mode = "falling";
+        vy = 0;
+        if (box) box.style.zIndex = 20000;
     }
 });
-window.addEventListener("keyup",e=>keys[e.key]=false);
-continueBtn.addEventListener("click",resumeGame);
-restartBtn.addEventListener("click",restartGame);
+
+window.addEventListener("keyup", e => keys[e.key] = false);
+
+// Pause and Resume 
+function resumeGame() {
+    paused = false;
+    pauseOverlay.style.display = "none";
+}
+
+function restartGame() {
+    window.location.href = 'game.html';
+}
+
+function showOverlay(title, isPause) {
+    var overlay = isPause ? pauseOverlay : gameoverOverlay;
+    overlay.style.display = "flex";
+}
+
+// Button event listeners
+if (continueBtn) continueBtn.addEventListener("click", resumeGame);
+if (restartBtn) restartBtn.addEventListener("click", restartGame);
+if (restartGOBtn) restartGOBtn.addEventListener("click", restartGame);

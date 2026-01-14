@@ -1,0 +1,249 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap');
+
+/* Font Faces */
+@font-face {
+    font-family: 'ARCADE';
+    src: url('../static/fonts/ARCADE.TTF') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* ==================== CSS VARIABLES ==================== */
+:root {
+    /* Colors */
+    --ui-bg: rgba(31, 35, 40, 0.85);
+    --panel: rgba(43, 49, 56, 0.7);
+    --panel-stroke: rgba(95, 143, 106, 0.3);
+    --text: rgba(182, 189, 198, 0.95);
+    --muted: rgba(139, 90, 60, 0.8);
+    --accent: #5F8F6A;
+    --danger: #A37C5B;
+    --primary-orange: #FFA500;
+    --primary-orange-dark: #FF8C00;
+    --primary-orange-light: #FFB520;
+    --button-shadow: #8B5A3C;
+    --button-text: #2B3138;
+    --background-dark: #1F2328;
+    
+    /* Shadows */
+    --shadow: 0 14px 40px rgba(0,0,0,0.6);
+    --shadow-small: 0 8px 20px rgba(0, 0, 0, 0.4);
+    
+    /* Spacing */
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 20px;
+    --space-lg: 40px;
+    
+    /* Border radius */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 20px;
+    
+    /* Fonts */
+    --font-main: "Pixelify Sans", sans-serif;
+    --font-display: "ARCADE", sans-serif;
+}
+
+/* ==================== BASE STYLES ==================== */
+body {
+    background-color: var(--background-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: var(--font-main);
+    margin: 0;
+    padding: 0;
+}
+
+/* ==================== START PAGE LAYOUT ==================== */
+.start-page {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.start-page::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('../static/images/City/ManamaCity2.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
+
+.start-page::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(31, 35, 40, 0.4) 0%, rgba(31, 35, 40, 0.2) 100%);
+    z-index: 1;
+}
+
+.start-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 500px;
+    padding: 0;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== DISPLAY TEXT ==================== */
+.game-logo {
+    font-family: var(--font-display);
+    font-size: 80px;
+    font-weight: 900;
+    color: var(--primary-orange);
+    text-shadow: 
+        4px 4px 0px var(--button-shadow),
+        8px 8px 0px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(255, 165, 0, 0.5);
+    margin-bottom: var(--space-lg);
+    letter-spacing: 4px;
+    line-height: 1.1;
+    animation: titleFloat 3s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+    0%, 100% { 
+        transform: translateY(0px);
+    }
+    50% { 
+        transform: translateY(-10px);
+    }
+}
+
+.tagline {
+    font-family: var(--font-main);
+    font-size: 20px;
+    color: var(--text);
+    margin-bottom: var(--space-lg);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* ==================== BUTTONS ==================== */
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    align-items: center;
+}
+
+.start-btn {
+    font-family: var(--font-main);
+    width: 340px;
+    padding: 16px var(--space-md);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--button-text);
+    background: linear-gradient(180deg, var(--primary-orange) 0%, var(--primary-orange-dark) 100%);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 
+        0 6px 0 var(--button-shadow),
+        var(--shadow-small);
+    position: relative;
+    overflow: visible;
+}
+
+.start-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+        0 10px 0 var(--button-shadow),
+        0 12px 25px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(180deg, var(--primary-orange-light) 0%, var(--primary-orange) 100%);
+}
+
+.start-btn:active {
+    transform: translateY(2px);
+    box-shadow: 
+        0 4px 0 var(--button-shadow),
+        0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.start-btn.secondary {
+    background: linear-gradient(180deg, var(--primary-orange) 0%, var(--primary-orange-dark) 100%);
+    box-shadow: 
+        0 6px 0 var(--button-shadow),
+        var(--shadow-small);
+    color: var(--button-text);
+}
+
+.start-btn.secondary:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+        0 10px 0 var(--button-shadow),
+        0 12px 25px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(180deg, var(--primary-orange-light) 0%, var(--primary-orange) 100%);
+}
+
+.start-btn.secondary:active {
+    transform: translateY(2px);
+    box-shadow: 
+        0 4px 0 var(--button-shadow),
+        0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.start-btn.tertiary {
+    background: linear-gradient(180deg, #E0E0E0 0%, #B0B0B0 100%);
+    box-shadow: 
+        0 6px 0 #5A6F82,
+        var(--shadow-small);
+    color: var(--button-text);
+}
+
+.start-btn.tertiary:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+        0 10px 0 #5A6F82,
+        0 12px 25px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(180deg, #F0F0F0 0%, #C0C0C0 100%);
+}
+
+.start-btn.tertiary:active {
+    transform: translateY(2px);
+    box-shadow: 
+        0 4px 0 #5A6F82,
+        0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.start-btn span {
+    position: relative;
+    z-index: 1;
+    display: block;
+}
+
+.icon {
+    display: inline-block;
+    margin-right: var(--space-sm);
+    font-size: 28px;
+}

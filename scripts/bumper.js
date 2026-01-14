@@ -1,92 +1,176 @@
-// ==== bumper.js ====
-// bumper guys, idk what tehyll look like, imade them up maybe birds? or planes?
+// Bumpers - Birds and Helicopters with separate control
 
 var bumpers = [];
-var lastBumperSpawn = 0;
-var bumperSpawnInterval = 5000;
+var birds = [];
+var helicopters = [];
 
-function createBumperGuy() {
+var lastBirdSpawn = 0;
+var lastHelicopterSpawn = 0;
+
+var birdSpawnInterval = 4000;
+var helicopterSpawnInterval = 6000;
+
+function createBird() {
     if (stack.length < 2) return;
-    
-    var bumper = document.createElement("div");
-    bumper.className = "enemy bumper-guy";
-    bumper.style.width = "36px";
-    bumper.style.height = "36px";
-    bumper.style.position = "absolute";
-    bumper.style.backgroundColor = "#ff0000";
-    bumper.style.borderRadius = "6px";
-    bumper.style.zIndex = "10000";
-    bumper.style.border = "3px solid #9a2525ff";
-    bumper.innerHTML = "💥";
-    bumper.style.textAlign = "center";
-    bumper.style.lineHeight = "30px";
-    bumper.style.fontSize = "24px";
 
-    // from sides
-    var leftSide = Math.random() > 0.5;
-    var x = leftSide ? -40 : game.clientWidth + 5;
+    var bird = document.createElement("div");
+    bird.className = "enemy bird";
+    bird.style.position = "absolute";
+    bird.style.zIndex = "10000";
+    bird.style.width = "40px";
+    bird.style.height = "25px";
+    bird.style.pointerEvents = "none";
+
+    var img = document.createElement("img");
+    img.style.width = "100%";
+    img.style.height = "100%";
+    img.style.objectFit = "contain";
+
+    var randomSide = Math.floor(Math.random() * 2);
+    var leftSide = randomSide === 0;
     
-    // spawn in playable zone
+    img.src = leftSide
+        ? "../static/images/Bumpers/FalconR.png"
+        : "../static/images/Bumpers/FalconL.png";
+    bird.appendChild(img);
+
+    var x = leftSide ? -120 : game.clientWidth + 20;
     var gH = game.clientHeight;
-    var topOfStack = gH - (5 * BOX_H); // top of 5-block
-    var maxY = topOfStack - 30; // at least 30px above top block
-    var minY = topOfStack - arcBaseHeight + 50; // at least 50px below arc 
-    
-    if (minY >= maxY) {
-        minY = maxY - 80;
-    }
-    
+    var topOfStack = gH - (5 * BOX_H);
+    var maxY = topOfStack + 30;
+    var minY = topOfStack - 20; 
+    if (minY >= maxY) minY = maxY - 50;
     var y = minY + Math.random() * (maxY - minY);
 
-    bumper.style.left = x + "px";
-    bumper.style.top = y + "px";
-    game.appendChild(bumper);
+    bird.style.left = x + "px";
+    bird.style.top = y + "px";
+    game.appendChild(bird);
 
-    // move horizontally
-    var vx = leftSide ? 100 + level * 10 : -(100 + level * 10);
+    var vx = leftSide ? 250 + level * 20 : -(250 + level * 20);
 
-    bumpers.push({
-        element: bumper,
+    birds.push({
+        element: bird,
         x: x,
         y: y,
-        vx: vx,
-        vy: 0
+        vx: vx
+    });
+}
+
+function createHelicopter() {
+    if (stack.length < 2) return;
+
+    var helicopter = document.createElement("div");
+    helicopter.className = "enemy helicopter";
+    helicopter.style.position = "absolute";
+    helicopter.style.zIndex = "10000";
+    helicopter.style.width = "100px";
+    helicopter.style.height = "80px";
+    helicopter.style.pointerEvents = "none";
+
+    var img = document.createElement("img");
+    img.style.width = "100%";
+    img.style.height = "100%";
+    img.style.objectFit = "contain";
+
+    var randomSide = Math.floor(Math.random() * 2);
+    var leftSide = randomSide === 0;
+    
+    img.src = leftSide
+        ? "../static/images/Bumpers/HelicopterR.png"
+        : "../static/images/Bumpers/HelicopterL.png";
+    helicopter.appendChild(img);
+
+    var x = leftSide ? -120 : game.clientWidth + 20;
+    var gH = game.clientHeight;
+    var topOfStack = gH - (5 * BOX_H);
+    var maxY = topOfStack + 40;
+    var minY = topOfStack - 10;
+    if (minY >= maxY) minY = maxY - 50;
+    var y = minY + Math.random() * (maxY - minY);
+
+    helicopter.style.left = x + "px";
+    helicopter.style.top = y + "px";
+    game.appendChild(helicopter);
+
+    var vx = leftSide ? 180 + level * 15 : -(180 + level * 15);
+
+    helicopters.push({
+        element: helicopter,
+        x: x,
+        y: y,
+        vx: vx
     });
 }
 
 function updateBumpers(dt) {
     var currentTime = performance.now();
-    if (stack.length >= 2 && currentTime - lastBumperSpawn > bumperSpawnInterval - (level * 300)) {
-        if (Math.random() < 0.12 + level * 0.03) {
-            createBumperGuy();
-            lastBumperSpawn = currentTime;
+    
+    // Spawn birds
+    if (stack.length >= 2 && currentTime - lastBirdSpawn > birdSpawnInterval - (level * 200)) {
+        if (Math.random() < 0.08 + level * 0.02) {
+            createBird();
+            lastBirdSpawn = currentTime;
         }
     }
-    for (var i = bumpers.length - 1; i >= 0; i--) {
-        var bumper = bumpers[i];
-        bumper.x += bumper.vx * dt;
-        bumper.element.style.left = bumper.x + "px";
+    
+    // Spawn helicopters
+    if (stack.length >= 2 && currentTime - lastHelicopterSpawn > helicopterSpawnInterval - (level * 250)) {
+        if (Math.random() < 0.06 + level * 0.015) {
+            createHelicopter();
+            lastHelicopterSpawn = currentTime;
+        }
+    }
+    
+    // Update birds
+    for (var i = birds.length - 1; i >= 0; i--) {
+        var bird = birds[i];
+        bird.x += bird.vx * dt;
+        bird.element.style.left = bird.x + "px";
         
-        var bumperRect = bumper.element.getBoundingClientRect();
-        // check collision with falling block
+        // Check collision with falling block
         if (mode === "falling" && box) {
+            var birdRect = bird.element.getBoundingClientRect();
             var boxRect = box.getBoundingClientRect();
-            if (checkRectCollision(boxRect, bumperRect)) {
-                console.log("BUMPER HIT BLOCK!");
-                bumper.element.remove();
-                bumpers.splice(i, 1);
+            if (checkRectCollision(boxRect, birdRect)) {
+                bird.element.remove();
+                birds.splice(i, 1);
                 handleMiss();
                 return;
             }
         }
-        // remove bumper if off screen (left or right)
-        if (bumper.x < -60 || bumper.x > game.clientWidth + 60) {
-            bumper.element.remove();
-            bumpers.splice(i, 1);
+        
+        // Remove if off screen
+        if (bird.x < -60 || bird.x > game.clientWidth + 60) {
+            bird.element.remove();
+            birds.splice(i, 1);
+        }
+    }
+    
+    // Update helicopters
+    for (var i = helicopters.length - 1; i >= 0; i--) {
+        var helicopter = helicopters[i];
+        helicopter.x += helicopter.vx * dt;
+        helicopter.element.style.left = helicopter.x + "px";
+        
+        // Check collision with falling block
+        if (mode === "falling" && box) {
+            var helicopterRect = helicopter.element.getBoundingClientRect();
+            var boxRect = box.getBoundingClientRect();
+            if (checkRectCollision(boxRect, helicopterRect)) {
+                helicopter.element.remove();
+                helicopters.splice(i, 1);
+                handleMiss();
+                return;
+            }
+        }
+        
+        // Remove if off screen
+        if (helicopter.x < -60 || helicopter.x > game.clientWidth + 60) {
+            helicopter.element.remove();
+            helicopters.splice(i, 1);
         }
     }
 }
-
 
 function checkRectCollision(rect1, rect2) {
     return !(rect1.right < rect2.left ||
@@ -95,9 +179,11 @@ function checkRectCollision(rect1, rect2) {
             rect1.top > rect2.bottom);
 }
 
-
 function clearAllBumpers() {
-    bumpers.forEach(function(b) { b.element.remove(); });
-    bumpers.length = 0;
-    lastBumperSpawn = 0;
+    birds.forEach(function(b) { b.element.remove(); });
+    helicopters.forEach(function(h) { h.element.remove(); });
+    birds.length = 0;
+    helicopters.length = 0;
+    lastBirdSpawn = 0;
+    lastHelicopterSpawn = 0;
 }

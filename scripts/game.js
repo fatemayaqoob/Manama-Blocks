@@ -1,8 +1,4 @@
-// Game mechanics: creating, placing, collisions, scorlling
-
-var maxVisibleBlocks = 5;
-var backgroundSwitched = false;
-var BACKGROUND_SWITCH_THRESHOLD = 5 ; // Switch after 5 blocks are placed
+// game mechanics: creating, placing, collisions, scrolling
 
 function initActiveBox() {
     if (box) box.remove();
@@ -15,18 +11,16 @@ function initActiveBox() {
     box.style.zIndex = 1000;
     
     var img = document.createElement("img");
-    img.src = "../static/images/gemini/Picture2.png";
+    img.src = getFloorImage(stack.length === 0);
     img.style.width = "100%";
     img.style.height = "100%";
-    img.style.objectFit = "cover";
-    box.appendChild(img);
+    img.style.objectFit = "fill";
     
+    box.appendChild(img);
     game.appendChild(box);
     
-    // Reset arc to center
-    arcAngle = 0;
-    arcDirection = Math.random() > 0.5 ? 1 : -1;
-    activeX = (game.clientWidth - BOX_W) / 2;
+    activeDir = Math.random() > 0.5 ? 1 : -1;
+    activeX = activeDir === 1 ? 50 : (game.clientWidth - BOX_W - 50);
     activeY = 80;
     vy = 0;
     mode = "moving";
@@ -65,12 +59,14 @@ function showGuideLines() {
 function checkCollision(y) {
     var groundBase = document.getElementById('ground-base');
     var groundHeight = groundBase ? groundBase.offsetHeight : 0;
-    return y >= game.clientHeight - groundHeight - BOX_H - stackHeight;
+    var gH = game.clientHeight;
+    var visibleHeight = Math.min(stack.length, maxVisibleBlocks) * BOX_H;
+    return y >= gH - groundHeight - BOX_H - visibleHeight;
 }
 
 function handleMiss() {
     showDamageEffect();
-    playEffect("crash");  //sound effect 
+    playEffect("crash");
     lives = Math.max(0, lives - 1);
     
     if (box && box.parentNode) {
@@ -79,15 +75,12 @@ function handleMiss() {
     }
     
     if (lives === 0) {
-        playEffect("gameOver");  //losing sound
+        playEffect("gameOver");
         gameOverPending = true;
         stopBackgroundMusic();
         mode = "gameover";
-        // Show game over overlay
         var gameoverOverlay = document.getElementById('gameover-overlay');
-        if (gameoverOverlay) {
-            gameoverOverlay.style.display = "flex";
-        }
+        if (gameoverOverlay) gameoverOverlay.style.display = "flex";
     } else {
         mode = "moving";
         vy = 0;
@@ -108,48 +101,95 @@ function computeOverlapWithTop() {
     return Math.min(aR, tR) - Math.max(aL, tL);
 }
 
+function checkGuidelineAlignment() {
+    var gameCenter = game.clientWidth / 2;
+    var offset = BOX_W / 2 + 10;
+    var leftGuideline = gameCenter - offset;
+    var rightGuideline = gameCenter + offset;
+    
+    var boxLeft = activeX;
+    var boxRight = activeX + BOX_W;
+    
+    // check if more than 50% passes left guideline
+    var leftOverhang = leftGuideline - boxLeft;
+    if (leftOverhang > BOX_W / 2) {
+        return { loseLife: true, halfScore: false };
+    }
+    
+    // check if more than 50% passes right guideline
+    var rightOverhang = boxRight - rightGuideline;
+    if (rightOverhang > BOX_W / 2) {
+        return { loseLife: true, halfScore: false };
+    }
+    
+    // check if any part passes either guideline (but less than 50%)
+    var passesLeft = boxLeft < leftGuideline;
+    var passesRight = boxRight > rightGuideline;
+    
+    if (passesLeft || passesRight) {
+        return { loseLife: false, halfScore: true };
+    }
+    
+    // perfect placement - within guidelines
+    return { loseLife: false, halfScore: false };
+}
+
 function applyScrollingWindow() {
     var groundBase = document.getElementById('ground-base');
     var isGroundPresent = groundBase && groundBase.parentNode;
     var groundHeight = isGroundPresent ? groundBase.offsetHeight : 0;
     
     if (stack.length <= maxVisibleBlocks) {
-        // Show all blocks - position from bottom
         for (var i = 0; i < stack.length; i++) {
             if (stack[i]) {
-                // Use absolute bottom positioning
                 stack[i].style.bottom = (groundHeight + i * BOX_H) + "px";
-                stack[i].style.top = "auto"; // Clear any top positioning
+                stack[i].style.top = "auto";
                 stack[i].style.display = "block";
             }
         }
+        game.style.backgroundPositionY = "bottom";
     } else {
-        // Apply scrolling window
         var blocksToHide = stack.length - maxVisibleBlocks;
-        backgroundYOffset = blocksToHide * BOX_H;
         
-        // Check if we should switch background
-        if (blocksToHide >= BACKGROUND_SWITCH_THRESHOLD && !backgroundSwitched) {
+        // first switch: hide buildings and change to second background
+        if (stack.length >= 5 && !backgroundSwitched) {
             backgroundSwitched = true;
-            game.classList.add('second-background');
+            buildingsHidden = true;
+            
+            try {
+                var buildings = document.querySelectorAll('.bg-building');
+                buildings.forEach(function(building) {
+                    building.style.display = 'none';
+                });
+                game.classList.add('second-background');
+            } catch (e) {
+                console.error("Error in first switch:", e);
+            }
         }
         
-        game.style.backgroundPositionY = backgroundYOffset + "px";
+        // second switch: change to third background
+        if (stack.length >= 9 && backgroundSwitched && !game.classList.contains('third-background')) {
+            try {
+                game.classList.remove('second-background');
+                game.classList.add('third-background');
+            } catch (e) {
+                console.error("Error in second switch:", e);
+            }
+        }
         
-        // Hide older blocks
+        // hide oldest blocks
         for (var i = 0; i < blocksToHide; i++) {
-            if (stack[i]) {
+            if (stack[i] && stack[i].style) {
                 stack[i].style.display = "none";
             }
         }
         
-        // Show visible blocks - position from absolute bottom
+        // show visible blocks
         for (var i = blocksToHide; i < stack.length; i++) {
-            if (stack[i]) {
+            if (stack[i] && stack[i].style) {
                 var visibleIndex = i - blocksToHide;
-                // Position from absolute bottom: 0px for first visible block
-                stack[i].style.bottom = (visibleIndex * BOX_H) + "px";
-                stack[i].style.top = "auto"; // Clear top positioning
+                stack[i].style.bottom = (groundHeight + visibleIndex * BOX_H) + "px";
+                stack[i].style.top = "auto";
                 stack[i].style.display = "block";
             }
         }
@@ -157,73 +197,66 @@ function applyScrollingWindow() {
 }
 
 function placeActiveBox() {
-    var gH = game.clientHeight;
+    // Reset inactivity timer
+    LastBlockTime = performance.now();
+    
     var groundBase = document.getElementById('ground-base');
     var isGroundPresent = groundBase && groundBase.parentNode;
     var groundHeight = isGroundPresent ? groundBase.offsetHeight : 0;
     
-    // For the first block, position it directly on the ground base
-    if (stack.length === 0 && isGroundPresent) {
-        box.style.bottom = groundHeight + "px";
-        box.style.top = "auto";
-    } else {
-        // Use bottom positioning for consistency
-        box.style.bottom = (groundHeight + stack.length * BOX_H) + "px";
-        box.style.top = "auto";
-    }
+    // check guideline alignment before placing
+    var guidelineCheck = checkGuidelineAlignment();
     
+    box.style.left = activeX + "px";
+    box.style.bottom = stack.length === 0 && isGroundPresent ? groundHeight + "px" : (groundHeight + stack.length * BOX_H) + "px";
+    box.style.top = "auto";
     box.id = "";
     box.style.zIndex = 1;
     
-    // Set correct image based on stack position
     var img = box.querySelector('img');
-    if (stack.length === 0) {
-        img.src = "../static/images/gemini/Picture1.png";
+    var isBase = stack.length === 0;
+    img.src = getFloorImage(isBase);
+    if (isBase) {
         box.setAttribute('data-is-base', 'true');
-    } else {
-        img.src = "../static/images/gemini/Picture2.png";
     }
     
     stack.push(box);
     stackHeight += BOX_H;
-    playEffect("blockPlace");  //sound effect 
+    playEffect("blockPlace");
     updatePlayerFloor();
     
-    // Update score and level
-    score += level * 10;
-    placedCount++;
-    var newLevel = Math.floor(placedCount / BATCH_SIZE) + 1;
-    if (newLevel > level) {
-        level = newLevel;
-        speed = Math.min(MAX_SPEED, BASE_SPEED + (level - 1) * SPEED_PER_LEVEL);
-        showLevelUp(level);
+    // apply guideline penalties
+    if (guidelineCheck.loseLife) {
+        showDamageEffect();
+        playEffect("crash");
+        lives = Math.max(0, lives - 3);
+        if (lives === 0) {
+            playEffect("gameOver");
+            gameOverPending = true;
+            stopBackgroundMusic();
+            mode = "gameover";
+            var gameoverOverlay = document.getElementById('gameover-overlay');
+            if (gameoverOverlay) gameoverOverlay.style.display = "flex";
+        }
     }
     
+    calculateScore(guidelineCheck);
     applyScrollingWindow();
     updateHUD();
     box = null;
     initActiveBox();
 }
 
-
-//here 
-// function checkRectCollision(rect1, rect2) {
-//     return !(rect1.right < rect2.left ||
-//             rect1.left > rect2.right ||
-//             rect1.bottom < rect2.top ||
-//             rect1.top > rect2.bottom);
-// }
-
-// // Ensure a falling block truly touches the stack’s top block
-// function checkBlockTouchesStack(boxRect) {
-//     if (stack.length === 0) return true; // base case
-
-//     var lastBlock = stack[stack.length - 1];
-//     var lastRect = lastBlock.getBoundingClientRect();
-
-//     var verticalGap = lastRect.top - boxRect.bottom;
-//     if (verticalGap > 3) return false; // too much vertical gap
-
-//     var overlap = Math.min(boxRect.right, lastRect.right) - Math.max(boxRect.left, lastRect.left);
-//     return overlap > BOX_W * 0.2; // require at least 20% horizontal overlap
-// }
+function getFloorImage(isBase) {
+    if (isBase) {
+        return "../static/images/gemini/Picture1.png";
+    }
+    
+    if (level === 1) {
+        return "../static/images/gemini/Picture2.png";
+    }
+    
+    var floorColors = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink'];
+    var colorIndex = (level - 2) % floorColors.length;
+    return "../static/images/Floors/" + floorColors[colorIndex] + "_floor.png";
+}

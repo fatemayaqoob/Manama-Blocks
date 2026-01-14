@@ -26,25 +26,38 @@ function loop(now) {
         updateBumpers(dt);
         updateClouds(dt);
         
+        // Check for inactivity (20 seconds without placing a block)
+        if (performance.now() - LastBlockTime > inactiveTime) {
+            paused = true;
+            pauseOverlay.style.display = "flex";
+            overlayTitle.textContent = "IDLE";
+            var detailsEl = document.getElementById("overlay-details");
+            if (detailsEl) {
+                detailsEl.textContent = "Game paused due to inactivity";
+            }
+            // Reset timer so it doesn't trigger repeatedly
+            LastBlockTime = performance.now();
+        }
+        
         if (mode === "moving") {
-            // Arc movement
-            arcAngle += arcDirection * arcAngularSpeed * dt;
+            // Horizontal movement - left to right
+            activeX += activeDir * speed * dt;
             
-            // Reverse at ±90 degrees
-            if (arcAngle >= Math.PI / 2) {
-                arcAngle = Math.PI / 2;
-                arcDirection = -1;
-            } else if (arcAngle <= -Math.PI / 2) {
-                arcAngle = -Math.PI / 2;
-                arcDirection = 1;
+            // Reverse direction at edges
+            var leftBound = 50;
+            var rightBound = gW - BOX_W - 50;
+            
+            if (activeX >= rightBound) {
+                activeX = rightBound;
+                activeDir = -1;
+            } else if (activeX <= leftBound) {
+                activeX = leftBound;
+                activeDir = 1;
             }
             
-            // Calculate position
-            var centerX = gW / 2;
-            activeX = centerX + arcRadius * Math.sin(arcAngle) - BOX_W / 2;
-            var verticalArcOffset = arcRadius * Math.abs(Math.sin(arcAngle));
-            var topOfStack = gH - (5 * BOX_H);
-            activeY = topOfStack - 80 - verticalArcOffset - playerFloor * BOX_H;
+            // Keep at a FIXED vertical position (not affected by stack height)
+            var visualTopOfStack = gH - (maxVisibleBlocks * BOX_H);
+            activeY = visualTopOfStack - 140 - playerFloor * BOX_H;
             
             if (box) {
                 box.style.left = activeX + "px";
@@ -57,14 +70,6 @@ function loop(now) {
             if (box) box.style.top = activeY + "px";
             
             if (checkCollision(activeY)) {
-        //here 
-                // // Reject if it doesn't actually touch the top block
-                // if (!checkBlockTouchesStack(box.getBoundingClientRect())) {
-                //     handleMiss();
-                //     requestAnimationFrame(loop);
-                //     return;
-                // }
-
                 var overlap = computeOverlapWithTop();
                 if (overlap <= 0) {
                     handleMiss();
@@ -75,11 +80,15 @@ function loop(now) {
                 settleElapsed = 0;
                 settleStartY = activeY;
                 
-                // Calculate proper target position
+                // Calculate target based on VISIBLE position
                 var groundBase = document.getElementById('ground-base');
                 var isGroundPresent = groundBase && groundBase.parentNode;
                 var groundHeight = isGroundPresent ? groundBase.offsetHeight : 0;
-                settleTargetY = gH - groundHeight - BOX_H - stack.length * BOX_H;
+                var gH = game.clientHeight;
+                
+                // Target is always at the visual top of the visible stack
+                var visibleStackIndex = Math.min(stack.length, maxVisibleBlocks - 1);
+                settleTargetY = gH - groundHeight - BOX_H - (visibleStackIndex * BOX_H);
             }
         } else if (mode === "settling") {
             // Settle animation
@@ -107,10 +116,6 @@ requestAnimationFrame(loop);
 
 function clearAllAnomalies() {
     clearAllBumpers();
-}
-
-function updatePlayerFloor() {
-    playerFloor = 0;
 }
 
 // Hide/remove base when the 5th box is placed

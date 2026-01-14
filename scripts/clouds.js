@@ -31,8 +31,8 @@ function createCloud() {
     img.style.height = "100%";
     img.style.objectFit = "contain";
     
-    cloud.style.width = "120px";
-    cloud.style.height = "80px";
+    cloud.style.width = "140px";
+    cloud.style.height = "100px";
     cloud.appendChild(img);
     
     // Spawn from sides
@@ -62,7 +62,7 @@ function updateClouds(dt) {
     
     // Spawn new clouds only after background switch - consistent frequency
     if (backgroundSwitched && currentTime - lastCloudSpawn > cloudSpawnInterval) {
-        if (Math.random() < 0.04) { // Fixed spawn rate, no level scaling
+        if (Math.random() < 0.08) { // Fixed spawn rate, no level scaling
             createCloud();
             lastCloudSpawn = currentTime;
         }

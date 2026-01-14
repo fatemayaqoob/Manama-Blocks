@@ -17,8 +17,8 @@ function createBird() {
     bird.className = "enemy bird";
     bird.style.position = "absolute";
     bird.style.zIndex = "10000";
-    bird.style.width = "80px";
-    bird.style.height = "60px"; //if we want to change the sizes of the birds 
+    bird.style.width = "40px";
+    bird.style.height = "25px";
     bird.style.pointerEvents = "none";
 
     var img = document.createElement("img");
@@ -26,28 +26,27 @@ function createBird() {
     img.style.height = "100%";
     img.style.objectFit = "contain";
 
-    // Randomly choose side (0 = left, 1 = right)
     var randomSide = Math.floor(Math.random() * 2);
     var leftSide = randomSide === 0;
     
     img.src = leftSide
-        ? "../static/images/bumper/FalconR.png"
-        : "../static/images/bumper/FalconL.png";
+        ? "../static/images/Bumpers/FalconR.png"
+        : "../static/images/Bumpers/FalconL.png";
     bird.appendChild(img);
 
     var x = leftSide ? -120 : game.clientWidth + 20;
     var gH = game.clientHeight;
     var topOfStack = gH - (5 * BOX_H);
-    var maxY = topOfStack - 30;
-    var minY = topOfStack - arcBaseHeight + 50;
-    if (minY >= maxY) minY = maxY - 80;
+    var maxY = topOfStack + 30;
+    var minY = topOfStack - 20; 
+    if (minY >= maxY) minY = maxY - 50;
     var y = minY + Math.random() * (maxY - minY);
 
     bird.style.left = x + "px";
     bird.style.top = y + "px";
     game.appendChild(bird);
 
-    var vx = leftSide ? 120 + level * 15 : -(120 + level * 15);
+    var vx = leftSide ? 250 + level * 20 : -(250 + level * 20);
 
     birds.push({
         element: bird,
@@ -73,28 +72,27 @@ function createHelicopter() {
     img.style.height = "100%";
     img.style.objectFit = "contain";
 
-    // Randomly choose side (0 = left, 1 = right)
     var randomSide = Math.floor(Math.random() * 2);
     var leftSide = randomSide === 0;
     
     img.src = leftSide
-        ? "../static/images/bumper/HelicopterR.png"
-        : "../static/images/bumper/HelicopterL.png";
+        ? "../static/images/Bumpers/HelicopterR.png"
+        : "../static/images/Bumpers/HelicopterL.png";
     helicopter.appendChild(img);
 
     var x = leftSide ? -120 : game.clientWidth + 20;
     var gH = game.clientHeight;
     var topOfStack = gH - (5 * BOX_H);
-    var maxY = topOfStack - 30;
-    var minY = topOfStack - arcBaseHeight + 50;
-    if (minY >= maxY) minY = maxY - 80;
+    var maxY = topOfStack + 40;
+    var minY = topOfStack - 10;
+    if (minY >= maxY) minY = maxY - 50;
     var y = minY + Math.random() * (maxY - minY);
 
     helicopter.style.left = x + "px";
     helicopter.style.top = y + "px";
     game.appendChild(helicopter);
 
-    var vx = leftSide ? 80 + level * 8 : -(80 + level * 8);
+    var vx = leftSide ? 180 + level * 15 : -(180 + level * 15);
 
     helicopters.push({
         element: helicopter,

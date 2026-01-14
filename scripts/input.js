@@ -3,7 +3,7 @@ var pauseOverlay = document.getElementById('pause-overlay');
 var gameoverOverlay = document.getElementById('gameover-overlay');
 var continueBtn = document.getElementById('continue-btn');
 var restartBtn = document.getElementById('restart-btn');
-var gameoverRestartBtn = document.getElementById('gameover-restart-btn');
+var restartGOBtn = document.getElementById('GO-restart-btn');
 
 // Key input listeners
 window.addEventListener("keydown", e => {
@@ -25,23 +25,6 @@ window.addEventListener("keydown", e => {
         }
     }
     
-    // Jump up floors
-    if (e.key === "ArrowUp" && mode === "moving" && !paused && stack.length > 0) {
-        var maxJumpFloor = Math.min(maxVisibleBlocks - 1, stack.length - 1);
-        if (playerFloor < maxJumpFloor) {
-            playerFloor++;
-            activeY = game.clientHeight - BOX_H - (playerFloor + 1) * BOX_H;
-            if (box) box.style.top = activeY + "px";
-        }
-    }
-    
-    // Jump down floors
-    if (e.key === "ArrowDown" && mode === "moving" && !paused && playerFloor > 0) {
-        playerFloor--;
-        activeY = game.clientHeight - BOX_H - (playerFloor + 1) * BOX_H;
-        if (box) box.style.top = activeY + "px";
-    }
-    
     // Drop block
     if (e.key === "Enter" && mode === "moving" && !paused) {
         mode = "falling";
@@ -51,10 +34,6 @@ window.addEventListener("keydown", e => {
 });
 
 window.addEventListener("keyup", e => keys[e.key] = false);
-
-
-
-
 
 // Pause and Resume 
 function resumeGame() {
@@ -74,4 +53,4 @@ function showOverlay(title, isPause) {
 // Button event listeners
 if (continueBtn) continueBtn.addEventListener("click", resumeGame);
 if (restartBtn) restartBtn.addEventListener("click", restartGame);
-if (gameoverRestartBtn) gameoverRestartBtn.addEventListener("click", restartGame);
+if (restartGOBtn) restartGOBtn.addEventListener("click", restartGame);

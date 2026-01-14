@@ -6,15 +6,16 @@ var overlayTitle = document.getElementById("overlay-title");
 var overlayDetails = document.getElementById("overlay-details");
 var continueBtn = document.getElementById("continue-btn");
 var restartBtn = document.getElementById("restart-btn");
+var restartGOBtn = document.getElementById("GO-restart-btn");
 var timeE1 = document.getElementById("time");
 var scoreE1 = document.getElementById("score");
 var livesE1 = document.getElementById("lives");
 var levelE1 = document.getElementById("level");
 
 // Constants
-var BOX_W = 130, BOX_H = 45;
+var BOX_W = 115, BOX_H = 63;
 var GROUND_HEIGHT = 0;
-var BASE_SPEED = 200, SPEED_PER_LEVEL = 30, MAX_SPEED = 1000;
+var BASE_SPEED = 200, SPEED_PER_LEVEL = 80, MAX_SPEED = 1000;
 var GRAVITY = 1500, BATCH_SIZE = 10, MAX_LIVES = 3;
 
 // Game state
@@ -39,29 +40,14 @@ var settleDuration = 0.12, settleElapsed = 0;
 var settleStartY = 0, settleTargetY = 0;
 var playerFloor = 0;
 
-// Arc movement
-var arcAngle = 0;
-var arcAngularSpeed = 1.2;
-var arcDirection = 1;
-var arcRadius = 150;
-var arcPivotY = 30;
-var arcBaseHeight = 80;
+// Scrolling window and background switching
+var maxVisibleBlocks = 4;
+var backgroundSwitched = false;
+var buildingsHidden = false;
 
-// Level colors
-var COLORS = [
-    "gold",
-    "deepskyblue",
-    "crimson",
-    "#49751dff",
-    "#FF69B4",
-    "#FFA500",
-    "#4b1083ff",
-    "#067575ff"
-];
+// Scoring shit
+var bonusEligibilityLost = false;
 
-function getCurrentColor() {
-    var batchIndex = Math.floor(placedCount / BATCH_SIZE);
-    if (batchIndex < 3) return COLORS[batchIndex];
-    var idx = 3 + ((batchIndex - 3) % (COLORS.length - 3));
-    return COLORS[idx] || COLORS[0];
-}
+// Inactivity timer
+var LastBlockTime = performance.now();
+var inactiveTime = 20000; // 20sin ms

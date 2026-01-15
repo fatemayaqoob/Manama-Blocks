@@ -112,7 +112,8 @@ body {
 
 /* HUD */
 #hud {
-    font-family: var(--font-main);
+    font-family: var(--font-display);
+    /* font-family: var(--font-main); */
     background: var(--ui-bg);
     border: 2px solid var(--panel-stroke);
     border-radius: 14px;

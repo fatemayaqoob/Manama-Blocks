@@ -20,20 +20,65 @@
                 <button class="start-btn" onclick="window.location.href='game.html'">
                     <span><span class="icon">START GAME
                 </button>
-                <button class="start-btn secondary" onclick="alert('\n• Press ENTER to drop blocks\n• Avoid flyers (🕊️ ✈️)\n• Stack 10 blocks per level\n• Don\'t lose all 3 lives!\n\nPress ESC to pause')">
+                <button class="start-btn secondary" onclick="showModal('instructions')">
                     <span><span class="icon">INSTRUCTIONS
                 </button> 
-                <button class="start-btn secondary" onclick="alert('Our peacful beautiful capital Manama was struck with a tragic earthquick! Being the good citizen you are , help the rebuild the city again! ')">
+                <button class="start-btn secondary" onclick="showModal('story')">
                     <span><span class="icon">STORY
                 </button>
             </div>
         </div>
     </div> 
 
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
 <script src="../scripts/Audio.js"></script>
 <script>
     initializeAudio();
     startBackgroundMusic();
+
+    function showModal(type) {
+        const modal = document.getElementById('modal');
+        const modalBody = document.getElementById('modal-body');
+        
+        if (type === 'instructions') {
+            modalBody.innerHTML = `
+                <h2>🎮 Instructions</h2>
+                <ul style="text-align: left;">
+                    <li>Press ENTER to drop blocks</li>
+                    <li>Avoid flyers (🕊️ ✈️)</li>
+                    <li>Stack 10 blocks per level</li>
+                    <li>Don't lose all 3 lives!</li>
+                    <li>Press ESC to pause</li>
+                </ul>
+            `;
+        } else if (type === 'story') {
+            modalBody.innerHTML = `
+                <h2>📖 Story</h2>
+                <p>Our peaceful beautiful capital Manama was struck with a tragic earthquake! Being the good citizen you are, help in the great efforts to rebuild the city again!</p>
+            `;
+        }
+        
+        modal.style.display = 'block';
+    }
+
+    function closeModal() {
+        document.getElementById('modal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        const modal = document.getElementById('modal');
+        if (event.target === modal) {
+            closeModal();
+        }
+    }
 </script>
 
 </body>

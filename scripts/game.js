@@ -1,4 +1,4 @@
-// game mechanics: creating, placing, collisions, scrolling
+// Game mechanics: creating, placing, collisions, scrolling
 
 function initActiveBox() {
     if (box) box.remove();
@@ -37,9 +37,9 @@ function createGuideLine(leftPos) {
     guide.style.left = leftPos + 'px';
     guide.style.top = '0';
     guide.style.bottom = '0';
-    guide.style.width = '2px';
+    guide.style.width = '5px';
     guide.style.backgroundColor = 'rgba(255,255,255,0.4)';
-    guide.style.opacity = '0.8';
+    guide.style.opacity = '5';
     guide.style.zIndex = '100';
     guide.style.pointerEvents = 'none';
     guide.style.boxShadow = '0 0 1px rgba(0,0,0,0.3)';
@@ -64,29 +64,28 @@ function checkCollision(y) {
     return y >= gH - groundHeight - BOX_H - visibleHeight;
 }
 
+function triggerGameOver(reason) {
+    deathReason = reason;
+    playEffect("gameOver");
+    gameOverPending = true;
+    stopBackgroundMusic();
+    mode = "gameover";
+    var gameoverOverlay = document.getElementById('gameover-overlay');
+    if (gameoverOverlay) gameoverOverlay.style.display = "flex";
+    if (subText) subText.textContent = deathReason;
+}
+
 function handleMiss(reason) {
     showDamageEffect();
     playEffect("crash");
     lives = Math.max(0, lives - 1);
     
-    if (box && box.parentNode) {
-        box.remove();
-        // box - null;
-    }
+    if (box && box.parentNode) box.remove();
     
     if (lives === 0) {
-        deathReason = reason || "You misplaced the block!";
-        playEffect("gameOver");
-        gameOverPending = true;
-        stopBackgroundMusic();
-        mode = "gameover";
-        var gameoverOverlay = document.getElementById('gameover-overlay');
-        if (gameoverOverlay) gameoverOverlay.style.display = "flex";
-        if (subText) subText.textContent = deathReason;
+        triggerGameOver(reason || "You misplaced the block!");
     } else {
-        // mode = "moving";
-        // vy = 0;
-        box - null;
+        box = null;
         initActiveBox();
     }
     updateHUD();
@@ -113,105 +112,75 @@ function checkGuidelineAlignment() {
     var boxLeft = activeX;
     var boxRight = activeX + BOX_W;
     
-    // check if more than 50% passes left guideline
+    // Check if more than 50% is outside guidelines
     var leftOverhang = leftGuideline - boxLeft;
-    if (leftOverhang > BOX_W / 2) {
-        return { loseLife: true, halfScore: false };
-    }
-    
-    // check if more than 50% passes right guideline
     var rightOverhang = boxRight - rightGuideline;
-    if (rightOverhang > BOX_W / 2) {
+    
+    if (leftOverhang > BOX_W / 2 || rightOverhang > BOX_W / 2) {
         return { loseLife: true, halfScore: false };
     }
     
-    // check if any part passes either guideline (but less than 50%)
-    var passesLeft = boxLeft < leftGuideline;
-    var passesRight = boxRight > rightGuideline;
-    
-    if (passesLeft || passesRight) {
+    // Check if any part crosses guidelines (but less than 50%)
+    if (boxLeft < leftGuideline || boxRight > rightGuideline) {
         return { loseLife: false, halfScore: true };
     }
     
-    // perfect placement - within guidelines
     return { loseLife: false, halfScore: false };
 }
 
 function applyScrollingWindow() {
     var groundBase = document.getElementById('ground-base');
-    var isGroundPresent = groundBase && groundBase.parentNode;
-    var groundHeight = isGroundPresent ? groundBase.offsetHeight : 0;
+    var groundHeight = groundBase && groundBase.parentNode ? groundBase.offsetHeight : 0;
     
     if (stack.length <= maxVisibleBlocks) {
-        for (var i = 0; i < stack.length; i++) {
-            if (stack[i]) {
-                stack[i].style.bottom = (groundHeight + i * BOX_H) + "px";
-                stack[i].style.top = "auto";
-                stack[i].style.display = "block";
+        stack.forEach((block, i) => {
+            if (block) {
+                block.style.bottom = (groundHeight + i * BOX_H) + "px";
+                block.style.top = "auto";
+                block.style.display = "block";
             }
-        }
+        });
         game.style.backgroundPositionY = "bottom";
     } else {
         var blocksToHide = stack.length - maxVisibleBlocks;
         
-        // first switch: hide buildings and change to second background
+        // Switch backgrounds
         if (stack.length >= 5 && !backgroundSwitched) {
             backgroundSwitched = true;
-            buildingsHidden = true;
-            
-            try {
-                var buildings = document.querySelectorAll('.bg-building');
-                buildings.forEach(function(building) {
-                    building.style.display = 'none';
-                });
-                game.classList.add('second-background');
-            } catch (e) {
-                console.error("Error in first switch:", e);
-            }
+            document.querySelectorAll('.bg-building').forEach(b => b.style.display = 'none');
+            game.classList.add('second-background');
         }
         
-        // second switch: change to third background
-        if (stack.length >= 9 && backgroundSwitched && !game.classList.contains('third-background')) {
-            try {
-                game.classList.remove('second-background');
-                game.classList.add('third-background');
-            } catch (e) {
-                console.error("Error in second switch:", e);
-            }
+        if (stack.length >= 9 && !game.classList.contains('third-background')) {
+            game.classList.remove('second-background');
+            game.classList.add('third-background');
         }
         
-        // hide oldest blocks
-        for (var i = 0; i < blocksToHide; i++) {
-            if (stack[i] && stack[i].style) {
-                stack[i].style.display = "none";
+        // Show/hide blocks
+        stack.forEach((block, i) => {
+            if (block) {
+                if (i < blocksToHide) {
+                    block.style.display = "none";
+                } else {
+                    var visibleIndex = i - blocksToHide;
+                    block.style.bottom = (groundHeight + visibleIndex * BOX_H) + "px";
+                    block.style.top = "auto";
+                    block.style.display = "block";
+                }
             }
-        }
-        
-        // show visible blocks
-        for (var i = blocksToHide; i < stack.length; i++) {
-            if (stack[i] && stack[i].style) {
-                var visibleIndex = i - blocksToHide;
-                stack[i].style.bottom = (groundHeight + visibleIndex * BOX_H) + "px";
-                stack[i].style.top = "auto";
-                stack[i].style.display = "block";
-            }
-        }
+        });
     }
 }
 
 function placeActiveBox() {
-    // Reset inactivity timer
     LastBlockTime = performance.now();
     
     var groundBase = document.getElementById('ground-base');
-    var isGroundPresent = groundBase && groundBase.parentNode;
-    var groundHeight = isGroundPresent ? groundBase.offsetHeight : 0;
-    
-    // check guideline alignment before placing
+    var groundHeight = groundBase && groundBase.parentNode ? groundBase.offsetHeight : 0;
     var guidelineCheck = checkGuidelineAlignment();
     
     box.style.left = activeX + "px";
-    box.style.bottom = stack.length === 0 && isGroundPresent ? groundHeight + "px" : (groundHeight + stack.length * BOX_H) + "px";
+    box.style.bottom = (groundHeight + stack.length * BOX_H) + "px";
     box.style.top = "auto";
     box.id = "";
     box.style.zIndex = 1;
@@ -219,29 +188,20 @@ function placeActiveBox() {
     var img = box.querySelector('img');
     var isBase = stack.length === 0;
     img.src = getFloorImage(isBase);
-    if (isBase) {
-        box.setAttribute('data-is-base', 'true');
-    }
+    if (isBase) box.setAttribute('data-is-base', 'true');
     
     stack.push(box);
     stackHeight += BOX_H;
     playEffect("blockPlace");
     updatePlayerFloor();
     
-    // apply guideline penalties
+    // Apply guideline penalties
     if (guidelineCheck.loseLife) {
         showDamageEffect();
         playEffect("crash");
         lives = Math.max(0, lives - 3);
         if (lives === 0) {
-            deathReason = "The block is off centered from the foundation!";
-            playEffect("gameOver");
-            gameOverPending = true;
-            stopBackgroundMusic();
-            mode = "gameover";
-            var gameoverOverlay = document.getElementById('gameover-overlay');
-            if (gameoverOverlay) gameoverOverlay.style.display = "flex";
-            if (subText) subText.textContent = deathReason;
+            triggerGameOver("The block is off the center!");
         }
     }
     
@@ -253,13 +213,8 @@ function placeActiveBox() {
 }
 
 function getFloorImage(isBase) {
-    if (isBase) {
-        return "../static/images/gemini/Picture1.png";
-    }
-    
-    if (level === 1) {
-        return "../static/images/gemini/Picture2.png";
-    }
+    if (isBase) return "../static/images/Base/Picture1.png";
+    if (level === 1) return "../static/images/Base/Picture2.png";
     
     var floorColors = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink'];
     var colorIndex = (level - 2) % floorColors.length;

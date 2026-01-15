@@ -113,7 +113,4 @@ function loop(now) {
 }
 
 requestAnimationFrame(loop);
-
-function clearAllAnomalies() {
-    clearAllBumpers();
-}
+clearAllBumpers();

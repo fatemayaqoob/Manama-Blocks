@@ -15,7 +15,6 @@ var levelE1 = document.getElementById("level");
 
 // Constants
 var BOX_W = 115, BOX_H = 63;
-var GROUND_HEIGHT = 0;
 var BASE_SPEED = 200, SPEED_PER_LEVEL = 80, MAX_SPEED = 1000;
 var GRAVITY = 1500, BATCH_SIZE = 10, MAX_LIVES = 3;
 
@@ -27,7 +26,6 @@ var time = 0, score = 0, lives = MAX_LIVES;
 var gameOverPending = false;
 var placedCount = 0, level = 1;
 var stack = [], stackHeight = 0;
-var backgroundYOffset = 0;
 
 // FPS tracking
 var frameCount = 0;
@@ -44,7 +42,6 @@ var playerFloor = 0;
 // Scrolling window and background switching
 var maxVisibleBlocks = 4;
 var backgroundSwitched = false;
-var buildingsHidden = false;
 
 // Scoring shit
 var bonusEligibilityLost = false;

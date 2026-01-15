@@ -66,6 +66,7 @@ function calculateScore(guidelineCheck) {
     } else if (guidelineCheck.halfScore) {
         // passed guidelines === half score
         scoreGain = Math.floor(scoreGain / 2);
+        showPenaltyEffect("HALF SCORE!");
     }
     
     score += scoreGain;

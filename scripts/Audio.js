@@ -23,7 +23,7 @@ function loadSound(name, url) {
 
 function playEffect(name) {
     if (soundEffects[name]) {
-        soundEffects[name].currentTime = 0; // Restart from beginning
+        soundEffects[name].currentTime = 0; 
         soundEffects[name].play().catch(function(error) {
             console.log("Audio play failed:", error);
         });

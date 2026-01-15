@@ -1,4 +1,4 @@
-// restart/pause
+// Pause and restart functions
 
 function showOverlay(title, showContinue, details) {
     var gameOverOverlay = document.getElementById("gameover-overlay");
@@ -25,13 +25,14 @@ function restartGame() {
     stack.forEach(el => el.remove());
     stack.length = 0;
     stackHeight = 0;
-    clearAllAnomalies();
+    clearAllBumpers();
     
     if (box) {
         box.remove();
         box = null;
     }
     
+    // Reset all game state
     score = 0;
     time = 0;
     lives = MAX_LIVES;
@@ -41,15 +42,15 @@ function restartGame() {
     gameOverPending = false;
     paused = false;
     playerFloor = 0;
-    firstSwitch = false;
-    secondSwitch = false;
     backgroundSwitched = false;
     buildingsHidden = false;
     backgroundYOffset = 0;
     bonusEligibilityLost = false;
-    LastBlockTime = performance.now(); // Reset inactivity timer
+    LastBlockTime = performance.now();
+    deathReason = "";
+    
     game.style.backgroundPositionY = "bottom";
-    game.classList.remove('third-background');
+    game.classList.remove('second-background', 'third-background');
     
     overlayDetails.textContent = "";
     pauseOverlay.style.display = "none";

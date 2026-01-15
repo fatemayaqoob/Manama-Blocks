@@ -6,12 +6,12 @@ var cloudSpawnInterval = 2000;
 
 // Cloud image options
 var cloudImages = [
-    "../static/images/clouds/cloud1.png",
-    "../static/images/clouds/cloud2.png",
-    "../static/images/clouds/cloud3.png",
-    "../static/images/clouds/cloud4.png",
-    "../static/images/clouds/cloud5.png",
-    "../static/images/clouds/cloud6.png"
+    "../static/images/Clouds/cloud1.png",
+    "../static/images/Clouds/cloud2.png",
+    "../static/images/Clouds/cloud3.png",
+    "../static/images/Clouds/cloud4.png",
+    "../static/images/Clouds/cloud5.png",
+    "../static/images/Clouds/cloud6.png"
 ];
 
 function createCloud() {

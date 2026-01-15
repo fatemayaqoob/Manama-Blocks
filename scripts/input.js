@@ -35,20 +35,19 @@ window.addEventListener("keydown", e => {
 
 window.addEventListener("keyup", e => keys[e.key] = false);
 
-// Pause and Resume 
-function resumeGame() {
-    paused = false;
-    pauseOverlay.style.display = "none";
-}
+// function resumeGame() {
+//     paused = false;
+//     pauseOverlay.style.display = "none";
+// }
 
-function restartGame() {
-    window.location.href = 'game.html';
-}
+// function restartGame() {
+//     window.location.href = 'game.html';
+// }
 
-function showOverlay(title, isPause) {
-    var overlay = isPause ? pauseOverlay : gameoverOverlay;
-    overlay.style.display = "flex";
-}
+// function showOverlay(title, isPause) {
+//     var overlay = isPause ? pauseOverlay : gameoverOverlay;
+//     overlay.style.display = "flex";
+// }
 
 // Button event listeners
 if (continueBtn) continueBtn.addEventListener("click", resumeGame);

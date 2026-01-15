@@ -10,9 +10,9 @@ function initializeAudio() {
     loadSound("gameOver", "../static/sounds/GameOver.mp3");
     
     // Background music
-    backgroundMusic = new Audio("../static/sounds/Background.mp3");
+    backgroundMusic = new Audio("../static/sounds/ArabianFantasy.mp3");
     backgroundMusic.loop = true;
-    backgroundMusic.volume = 0.5; 
+    backgroundMusic.volume = 0.3; 
 }
 
 function loadSound(name, url) {
@@ -23,7 +23,7 @@ function loadSound(name, url) {
 
 function playEffect(name) {
     if (soundEffects[name]) {
-        soundEffects[name].currentTime = 0; // Restart from beginning
+        soundEffects[name].currentTime = 0; 
         soundEffects[name].play().catch(function(error) {
             console.log("Audio play failed:", error);
         });

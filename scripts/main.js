@@ -2,8 +2,8 @@
 // start-up and main game loop
 
 lives = MAX_LIVES;
-initializeAudio();      //background sounds 
-startBackgroundMusic(); //background sounds 
+initializeAudio();      
+startBackgroundMusic(); 
 updateHUD();
 initActiveBox();
 showGuideLines();
@@ -117,24 +117,3 @@ requestAnimationFrame(loop);
 function clearAllAnomalies() {
     clearAllBumpers();
 }
-
-// Hide/remove base when the 5th box is placed
-// (function () {
-//     var groundBase = document.getElementById('ground-base');
-//     var gameEl = document.getElementById('game');
-//     if (!gameEl || !groundBase) return;
-//     var groundRemoved = false;
-
-//     function tick() {
-//         var count = (window.stack && Array.isArray(window.stack)) ? window.stack.length : 0;
-//         if (count >= 5 && groundBase && !groundRemoved) {
-//             groundBase.remove();
-//             groundRemoved = true;
-//             if (typeof window.arcBaseHeight !== 'undefined') window.arcBaseHeight = 0;
-//             // Force reposition of all visible blocks
-//             applyScrollingWindow();
-//         }
-//         requestAnimationFrame(tick);
-//     }
-//     requestAnimationFrame(tick);
-// })();

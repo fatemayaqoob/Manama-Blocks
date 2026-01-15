@@ -38,11 +38,6 @@ function calculateScore(guidelineCheck) {
         bonusEligibilityLost = true;
     }
 
-    // // easy
-    // if (guidelineCheck.loseLife) {
-    //     bonusEligibilityLost = true;
-    // }
-    
     // perfect placement bonus
     var perfectAlignment = false;
     if (!bonusEligibilityLost && stack.length > 0) {

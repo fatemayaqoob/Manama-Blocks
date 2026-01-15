@@ -49,8 +49,6 @@
 
 /* ==================== BASE STYLES ==================== */
 body {
-    /* background-color: var(--background-dark); */
-    /* background-image: url('../static/images/City/first.png'); */
     background-image: url('../static/images/City/darkManama.png');
     background-size: cover;
     background-position: center;
@@ -114,6 +112,7 @@ body {
 #hud {
     font-family: var(--font-display);
     /* font-family: var(--font-main); */
+    font-size: 20px;
     background: var(--ui-bg);
     border: 2px solid var(--panel-stroke);
     border-radius: 14px;

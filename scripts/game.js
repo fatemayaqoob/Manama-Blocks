@@ -64,26 +64,29 @@ function checkCollision(y) {
     return y >= gH - groundHeight - BOX_H - visibleHeight;
 }
 
-function handleMiss() {
+function handleMiss(reason) {
     showDamageEffect();
     playEffect("crash");
     lives = Math.max(0, lives - 1);
     
     if (box && box.parentNode) {
         box.remove();
-        box = null;
+        // box - null;
     }
     
     if (lives === 0) {
+        deathReason = reason || "You misplaced the block!";
         playEffect("gameOver");
         gameOverPending = true;
         stopBackgroundMusic();
         mode = "gameover";
         var gameoverOverlay = document.getElementById('gameover-overlay');
         if (gameoverOverlay) gameoverOverlay.style.display = "flex";
+        if (subText) subText.textContent = deathReason;
     } else {
-        mode = "moving";
-        vy = 0;
+        // mode = "moving";
+        // vy = 0;
+        box - null;
         initActiveBox();
     }
     updateHUD();
@@ -231,12 +234,14 @@ function placeActiveBox() {
         playEffect("crash");
         lives = Math.max(0, lives - 3);
         if (lives === 0) {
+            deathReason = "The block is off centered from the foundation!";
             playEffect("gameOver");
             gameOverPending = true;
             stopBackgroundMusic();
             mode = "gameover";
             var gameoverOverlay = document.getElementById('gameover-overlay');
             if (gameoverOverlay) gameoverOverlay.style.display = "flex";
+            if (subText) subText.textContent = deathReason;
         }
     }
     

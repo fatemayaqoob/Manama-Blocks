@@ -4,6 +4,7 @@ var box = document.getElementById("box");
 var pauseOverlay = document.getElementById("pause-overlay");
 var overlayTitle = document.getElementById("overlay-title");
 var overlayDetails = document.getElementById("overlay-details");
+var subText = document.getElementById("sub-text");
 var continueBtn = document.getElementById("continue-btn");
 var restartBtn = document.getElementById("restart-btn");
 var restartGOBtn = document.getElementById("GO-restart-btn");
@@ -50,4 +51,7 @@ var bonusEligibilityLost = false;
 
 // Inactivity timer
 var LastBlockTime = performance.now();
-var inactiveTime = 20000; // 20sin ms
+var inactiveTime = 20000; // 20s in ms
+
+// Death tracking
+var deathReason = "";

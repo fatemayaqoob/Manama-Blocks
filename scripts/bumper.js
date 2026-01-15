@@ -134,7 +134,7 @@ function updateBumpers(dt) {
             if (checkRectCollision(boxRect, birdRect)) {
                 bird.element.remove();
                 birds.splice(i, 1);
-                handleMiss();
+                handleMiss("You killed by a bird!");
                 return;
             }
         }
@@ -159,7 +159,7 @@ function updateBumpers(dt) {
             if (checkRectCollision(boxRect, helicopterRect)) {
                 helicopter.element.remove();
                 helicopters.splice(i, 1);
-                handleMiss();
+                handleMiss("You crashed a helicopter!");
                 return;
             }
         }

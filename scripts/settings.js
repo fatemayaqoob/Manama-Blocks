@@ -48,6 +48,7 @@ function restartGame() {
     backgroundYOffset = 0;
     bonusEligibilityLost = false;
     LastBlockTime = performance.now(); // Reset inactivity timer
+    deathReason = "";
     game.style.backgroundPositionY = "bottom";
     game.classList.remove('third-background');
     

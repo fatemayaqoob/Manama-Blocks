@@ -1,5 +1,41 @@
-// Pause and restart functions
+// Get overlay elements
+var pauseOverlay = document.getElementById('pause-overlay');
+var gameoverOverlay = document.getElementById('gameover-overlay');
+var continueBtn = document.getElementById('continue-btn');
+var restartBtn = document.getElementById('restart-btn');
+var restartGOBtn = document.getElementById('GO-restart-btn');
 
+// Key input listeners
+window.addEventListener("keydown", e => {
+    if (lives === 0 && e.key === "Enter") {
+        restartGame();
+        return;
+    }
+    if (paused && lives === 0 && e.key !== "Escape") return;
+    keys[e.key] = true;
+    
+    // Pause toggle
+    if (e.key === "p" || e.key === "Escape") {
+        if (lives === 0) return;
+        if (!paused) {
+            paused = true;
+            pauseOverlay.style.display = "flex";
+        } else {
+            resumeGame();
+        }
+    }
+    
+    // Drop block
+    if (e.key === "Enter" && mode === "moving" && !paused) {
+        mode = "falling";
+        vy = 0;
+        if (box) box.style.zIndex = 20000;
+    }
+});
+
+window.addEventListener("keyup", e => keys[e.key] = false);
+
+// Pause and restart functions
 function showOverlay(title, showContinue, details) {
     var gameOverOverlay = document.getElementById("gameover-overlay");
     if (title === "GAME OVER") {
@@ -22,38 +58,10 @@ function resumeGame() {
 }
 
 function restartGame() {
-    stack.forEach(el => el.remove());
-    stack.length = 0;
-    stackHeight = 0;
-    clearAllBumpers();
-    
-    if (box) {
-        box.remove();
-        box = null;
-    }
-    
-    // Reset all game state
-    score = 0;
-    time = 0;
-    lives = MAX_LIVES;
-    placedCount = 0;
-    level = 1;
-    speed = BASE_SPEED;
-    gameOverPending = false;
-    paused = false;
-    playerFloor = 0;
-    backgroundSwitched = false;
-    buildingsHidden = false;
-    backgroundYOffset = 0;
-    bonusEligibilityLost = false;
-    LastBlockTime = performance.now();
-    deathReason = "";
-    
-    game.style.backgroundPositionY = "bottom";
-    game.classList.remove('second-background', 'third-background');
-    
-    overlayDetails.textContent = "";
-    pauseOverlay.style.display = "none";
-    initActiveBox();
-    updateHUD();
+    window.location.href = 'game.html';
 }
+
+// Button event listeners
+if (continueBtn) continueBtn.addEventListener("click", resumeGame);
+if (restartBtn) restartBtn.addEventListener("click", restartGame);
+if (restartGOBtn) restartGOBtn.addEventListener("click", restartGame);
